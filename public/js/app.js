@@ -212,7 +212,7 @@
   const permitida = v => ['ajustes', 'reportes'].includes(v) ? admin() : v === 'nuevo' ? !staff() || admin() : v === 'bandeja' ? staff() : !!VISTAS[v];
   function pintar() {
     if (S.acceso === 'nuevaClave' || !S.yo) return void ($('#app').innerHTML = vAcceso());
-    if (!S.yo.activo) return void ($('#app').innerHTML = `<main class="vacio exito">${rito(0)}<h1>Tu cuenta está esperando permiso</h1><p>Avisa al administrador para que te dé acceso. Después toca «Revisar».</p><div class="herr"><button class="b fuerte" data-a="revisar">Revisar</button><button class="b claro" data-a="salir">Salir</button></div></main>`);
+    if (!S.yo.activo) return void ($('#app').innerHTML = `<main class="vacio exito">${rito(0)}<h1>Tu cuenta no tiene acceso</h1><p>Habla con el administrador para que te lo dé. Después toca «Revisar».</p><div class="herr"><button class="b fuerte" data-a="revisar">Revisar</button><button class="b claro" data-a="salir">Salir</button></div></main>`);
     $('#app').innerHTML = marco(VISTAS[S.vista]()); pintarAdjuntos();
     if (S.vista === 'ticket') ponerMedios();
   }

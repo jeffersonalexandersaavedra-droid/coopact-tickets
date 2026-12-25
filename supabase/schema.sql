@@ -10,7 +10,7 @@ create table public.perfiles (
   area_id uuid not null references public.areas, sede_id uuid not null references public.sedes,
   lugar text not null default '' check (length(lugar) <= 80),
   rol text not null default 'usuario' check (rol in ('usuario','tecnico','admin')),
-  activo boolean not null default false, created_at timestamptz not null default now());
+  activo boolean not null default true, created_at timestamptz not null default now());
 
 create table public.tickets (
   id uuid primary key default gen_random_uuid(), numero bigint generated always as identity unique,
@@ -48,7 +48,7 @@ create function public.limite(desde timestamptz, u text) returns timestamptz lan
 $$ select desde + make_interval(hours => case u when 'alta' then horas_alta when 'media' then horas_media else horas_baja end) from public.ajustes where id = 1 $$;
 
 -- ---------- Automático ----------
--- Al registrarse se crea el perfil, SIN acceso hasta que un administrador lo apruebe.
+-- Al registrarse se crea el perfil como trabajador y entra directo. El administrador puede quitarle el acceso.
 create function public.crear_perfil() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   -- Las cuentas creadas en el panel de Supabase no traen estos datos: se usan valores iniciales.

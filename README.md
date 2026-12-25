@@ -19,7 +19,7 @@ La app está conectada a Supabase en `public/js/config.js`. Para verla en **modo
 3. En **Authentication > URL Configuration** pon la dirección final de la página.
 4. Crea tu cuenta en la app y ejecuta `supabase/primer-admin.sql` con tu correo.
 5. Publica la función `supabase/functions/crear-soporte` (con verificación de JWT activada).
-6. Los trabajadores se registran solos y esperan a que les des acceso en **Ajustes > Personas**. Al personal de soporte lo registra ahí mismo el administrador.
+6. Apaga **Confirm email** en **Authentication > Sign In / Providers > Email**: los trabajadores se registran solos y entran directo. El administrador puede quitarles el acceso en **Ajustes > Personas**, y ahí mismo registra al personal de soporte.
 
 Para uso diario configura un correo SMTP propio en Supabase: el que viene incluido envía muy pocos mensajes por hora.
 
