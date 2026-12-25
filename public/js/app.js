@@ -14,7 +14,7 @@
     casa: '<path d="M3 11 12 4l9 7M5.500 9.500V20h13V9.500M10 20v-6h4v6"/>', mas: '<path d="M12 5v14M5 12h14"/>', lista: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>', ayuda: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .8-1 1.700M12 17h.01"/>',
     grafico: '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>', ajustes: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', bandeja: '<path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1.500 3h5L16 13h5"/>',
     micro: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', camara: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>', lapiz: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>', visto: '<path d="M4 12.500 9.500 18 20 6.500"/>',
-    equis: '<path d="M6 6l12 12M18 6 6 18"/>', atras: '<path d="M14 5l-7 7 7 7"/>', lugar: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>', reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', salir: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>', bajar: '<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>', candado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', persona: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/>', enviar: '<path d="M4 12 20 4l-5 16-3.500-6.500z"/>'
+    equis: '<path d="M6 6l12 12M18 6 6 18"/>', atras: '<path d="M14 5l-7 7 7 7"/>', lugar: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>', reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', salir: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>', bajar: '<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>', candado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', persona: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/>', campana: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>', enviar: '<path d="M4 12 20 4l-5 16-3.500-6.500z"/>'
   };
   const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
   // El pinito del logo: crece de abajo hacia arriba según avanza el ticket.
@@ -27,8 +27,11 @@
     return `<svg class="pino" viewBox="4 0 92 106" aria-hidden="true">${s}</svg>`;
   };
 
+  const rito = (feliz, c = '') => `<img class="rito ${c}" src="assets/rito${feliz ? '-feliz' : ''}.webp" alt="" width="${feliz ? 400 : 392}" height="${feliz ? 434 : 336}">`;
+  const saludo = () => { const h = new Date().getHours(); return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'; };
+
   /* ---------- Estado ---------- */
-  const S = { yo: null, cat: { areas: [], sedes: [] }, d: null, vista: '', tid: null, filtro: 'porAtender', q: '', fArea: '', fSede: '', rango: 30, tab: 'personas', acceso: 'entrar' };
+  const S = { yo: null, cat: { areas: [], sedes: [] }, d: null, vista: '', tid: null, filtro: 'activos', q: '', fArea: '', fSede: '', rango: 30, tab: 'personas', acceso: 'entrar' };
   const borradorNuevo = () => ({ paso: 1, categoria: null, frase: '', texto: '', archivos: [], urgencia: null, lugar: null });
   let B = borradorNuevo(), R = { texto: '', archivos: [], nota: false }, detalle = null, urls = [], grabando = false, ocupado = false;
   const staff = () => S.yo?.rol !== 'usuario', admin = () => S.yo?.rol === 'admin';
@@ -49,7 +52,7 @@
   const op = (lista, sel) => lista.filter(x => x.activo || x.id === sel).map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(x.nombre)}</option>`).join('');
   const sello = t => `<span class="sello ${t.estado}">${ESTADOS[t.estado].nombre}</span>`;
   const urg = t => `<span class="urg ${t.urgencia}">${URGENCIAS[t.urgencia].nombre}</span>`;
-  const vacio = (t, p) => `<div class="vacio">${pino(3)}<h3>${t}</h3><p>${p}</p></div>`;
+  const vacio = (t, p) => `<div class="vacio">${rito(1)}<h3>${t}</h3><p>${p}</p></div>`;
   function fila(t) {
     const a = per(t.autor_id), quien = staff() ? `${esc(a?.nombre || 'Persona')} · ${esc(nom('areas', t.area_id))} · ${esc(nom('sedes', t.sede_id))}` : (t.asignado_id ? `Lo atiende ${esc(per(t.asignado_id)?.nombre || 'Soporte')}` : 'Esperando a que alguien lo atienda');
     return `<a class="fila" href="#ticket/${t.id}"><span class="ficha">${ic(CATEGORIAS[t.categoria]?.icono || 'puntos')}</span>
@@ -75,17 +78,17 @@
       <label>¿En qué oficina estás?<select name="sede_id" required><option value="">Elige tu oficina</option>${op(S.cat.sedes)}</select></label>
       <label>¿Cuál es tu lugar?<input name="lugar" required maxlength="80" placeholder="Ejemplo: Ventanilla 2"></label><button class="b fuerte">Crear mi cuenta</button></form>` : `
       <form data-f="entrar"><label>Tu correo<input name="email" type="email" required autocomplete="email"></label>${clave}<button class="b fuerte">Entrar</button>${prueba ? '' : '<button type="button" class="enlace" data-a="olvide">Olvidé mi clave</button>'}</form>`);
-    return `<main class="acceso"><section class="marca"><img src="assets/logo.png" alt="COOPACT, Cooperativa de Ahorro y Crédito Tocache" width="414" height="123">
-      <h2>¿Algo no funciona? Cuéntanos y te ayudamos.</h2><ol class="pasitos"><li>${pino(1)}<span>Lo envías</span></li><li>${pino(2)}<span>Lo atendemos</span></li><li>${pino(3)}<span>¡Listo!</span></li></ol></section>
+    return `<main class="acceso"><section class="marca"><img src="assets/logo.png" alt="COOPACT, Cooperativa de Ahorro y Crédito Tocache" width="400" height="118">
+      <div class="habla">${rito(0)}<h2>¡Hola, soy Rito! ¿Algo no funciona? Cuéntame y te ayudamos.</h2></div><ol class="pasitos"><li>${pino(1)}<span>Lo envías</span></li><li>${pino(2)}<span>Lo atendemos</span></li><li>${pino(3)}<span>¡Listo!</span></li></ol></section>
       <section class="tarjeta">${f}${prueba && S.acceso !== 'nuevaClave' ? `<div class="demo"><p><b>Modo prueba.</b> No pide clave y todo se guarda solo en este navegador. Mira la app como:</p><div class="herr"><button class="b claro" data-a="demo" data-v="rosa@ejemplo.pe">Trabajador</button><button class="b claro" data-a="demo" data-v="luis@ejemplo.pe">Soporte</button><button class="b claro" data-a="demo" data-v="ana@ejemplo.pe">Administrador</button></div></div>` : ''}</section></main>`;
   }
 
   /* ---------- Marco ---------- */
   function marco(html) {
     const n = S.d.tickets.filter(nuevo).length;
-    const menu = staff() ? [['bandeja', 'bandeja', 'Tickets'], ['nuevo', 'mas', 'Reportar'], ['reportes', 'grafico', 'Resultados'], ['ayuda', 'ayuda', 'Ayuda'], ...(admin() ? [['ajustes', 'ajustes', 'Ajustes']] : [])] : [['inicio', 'casa', 'Inicio'], ['nuevo', 'mas', 'Reportar'], ['mis', 'lista', 'Mis tickets'], ['ayuda', 'ayuda', 'Ayuda']];
+    const menu = staff() && !admin() ? [['bandeja', 'bandeja', 'Tickets'], ['ayuda', 'ayuda', 'Consejos']] : staff() ? [['bandeja', 'bandeja', 'Tickets'], ['nuevo', 'mas', 'Reportar'], ['reportes', 'grafico', 'Resultados'], ['ayuda', 'ayuda', 'Ayuda'], ['ajustes', 'ajustes', 'Ajustes']] : [['inicio', 'casa', 'Inicio'], ['nuevo', 'mas', 'Reportar'], ['mis', 'lista', 'Mis tickets'], ['ayuda', 'ayuda', 'Ayuda']];
     const act = S.vista === 'ticket' ? (staff() ? 'bandeja' : 'mis') : S.vista;
-    return `<header class="top"><a href="#${staff() ? 'bandeja' : 'inicio'}"><img src="assets/logo.png" alt="COOPACT, ir al inicio" width="414" height="123"></a>
+    return `<header class="top"><a href="#${staff() ? 'bandeja' : 'inicio'}"><img src="assets/logo.png" alt="COOPACT, ir al inicio" width="400" height="118"></a>
       <nav aria-label="Menú">${menu.map(([v, i, t]) => `<a href="#${v}" ${act === v ? 'aria-current="page"' : ''}>${ic(i)}<span>${t}</span>${n && (v === 'bandeja' || v === 'mis') ? `<b class="cuenta" aria-label="${n} con novedades">${n}</b>` : ''}</a>`).join('')}</nav>
       <a class="yo" href="#perfil" aria-label="Mi cuenta">${ic('persona')}<span>${esc(S.yo.nombre.split(' ')[0])}</span></a></header>
       ${prueba ? '<p class="cinta">Modo prueba: los datos son de ejemplo y se guardan solo en este navegador.</p>' : ''}<main class="cont">${html}</main>`;
@@ -93,9 +96,10 @@
 
   /* ---------- Trabajador ---------- */
   function vInicio() {
-    const mios = S.d.tickets.filter(t => t.autor_id === S.yo.id), act = mios.filter(t => t.estado !== 'cerrado');
-    return `<section class="heroe"><div><h1>Hola, ${esc(S.yo.nombre.split(' ')[0])}</h1><p>¿Algo no funciona? Avísanos en 3 pasos.</p><a class="b verde grande" href="#nuevo">${ic('mas')}Tengo un problema</a></div>${pino(3)}</section>
-      <h2>Tus tickets de ahora</h2>${act.length ? `<div class="seguir">${act.map(t => `<a class="tarjeta seg" href="#ticket/${t.id}">${pino(ESTADOS[t.estado].etapa)}<div>${sello(t)}<h3>${esc(t.titulo)}</h3><p>${ESTADOS[t.estado].explica}</p><small>${num(t)} · ${fecha(t.created_at)}</small></div></a>`).join('')}</div>` : vacio('No tienes problemas pendientes', 'Cuando envíes un ticket, aquí verás cómo avanza.')}`;
+    const mios = S.d.tickets.filter(t => t.autor_id === S.yo.id), act = mios.filter(t => t.estado !== 'cerrado'), fin = mios.filter(t => t.estado === 'cerrado').slice(0, 3);
+    return `<section class="heroe"><div><h1>${saludo()}, ${esc(S.yo.nombre.split(' ')[0])}</h1><p>¿Algo no funciona? Avísanos en 3 pasos.</p><a class="b verde grande" href="#nuevo">${ic('mas')}Tengo un problema</a></div>${rito(1)}</section>
+      <h2>¿Qué está fallando?</h2><div class="cats atajos">${Object.entries(CATEGORIAS).map(([k, x]) => `<button data-a="reportarDe" data-v="${k}">${ic(x.icono)}<span>${x.nombre}</span></button>`).join('')}</div>
+      <h2>Tus tickets de ahora</h2>${act.length ? `<div class="seguir">${act.map(t => `<a class="tarjeta seg" href="#ticket/${t.id}">${pino(ESTADOS[t.estado].etapa)}<div>${sello(t)}<h3>${esc(t.titulo)}</h3><p>${ESTADOS[t.estado].explica}</p><small>${num(t)} · ${fecha(t.created_at)}</small></div></a>`).join('')}</div>` : vacio('No tienes problemas pendientes', 'Cuando envíes un ticket, aquí verás cómo avanza.')}${fin.length ? `<h2 class="sep">Lo último que resolvimos</h2><div class="lista">${fin.map(fila).join('')}</div>` : ''}`;
   }
   const vMis = () => { const l = S.d.tickets.filter(t => t.autor_id === S.yo.id); return `<h1>Mis tickets</h1>${l.length ? `<div class="lista">${l.map(fila).join('')}</div>` : vacio('Todavía no enviaste ninguno', 'Toca «Reportar» cuando algo no funcione.')}`; };
 
@@ -104,7 +108,7 @@
     const cab = `<div class="avance"><p>Paso ${B.paso} de 3</p><div class="barra3">${[1, 2, 3].map(i => `<i class="${i <= B.paso ? 'si' : ''}"></i>`).join('')}</div></div>`;
     if (B.paso === 1) return `<div class="angosto">${cab}<h1>¿Qué está fallando?</h1><div class="cats">${Object.entries(CATEGORIAS).map(([k, x]) => `<button data-a="categoria" data-v="${k}" aria-pressed="${B.categoria === k}">${ic(x.icono)}<span>${x.nombre}</span></button>`).join('')}</div></div>`;
     if (B.paso === 2) return `<div class="angosto">${cab}<h1>¿Qué pasó?</h1>
-      <details class="consejo"><summary>Antes de enviar, prueba esto</summary><ul>${c.consejos.map(x => `<li>${x}</li>`).join('')}</ul><button class="b claro" data-a="arreglado">${ic('visto')}¡Ya se arregló!</button></details>
+      <details class="consejo"><summary>${rito(0, 'mini')}Rito te aconseja: prueba esto primero</summary><ul>${c.consejos.map(x => `<li>${x}</li>`).join('')}</ul><button class="b claro" data-a="arreglado">${ic('visto')}¡Ya se arregló!</button></details>
       ${c.frases.length ? `<p class="et">Toca lo que más se parece</p><div class="frases">${c.frases.map(x => `<button data-a="frase" data-v="${esc(x)}" aria-pressed="${B.frase === x}">${x}</button>`).join('')}</div>` : ''}
       <label class="et" for="texto">Cuéntanos escribiendo, hablando o con una foto</label><textarea id="texto" data-c="texto" rows="4" maxlength="3000" placeholder="Ejemplo: la impresora hace ruido y no sale el papel">${esc(B.texto)}</textarea>
       ${herramientas()}<p class="nota">No escribas claves ni datos de las cuentas de los socios.</p>
@@ -113,8 +117,8 @@
       <label class="et" for="lugar">¿Dónde está el problema?</label><input id="lugar" data-c="lugar" maxlength="80" value="${esc(B.lugar ?? S.yo.lugar)}"><p class="nota">${esc(nom('areas', S.yo.area_id))} · ${esc(nom('sedes', S.yo.sede_id))}</p>
       <div class="pie"><button class="b claro" data-a="paso" data-v="2">${ic('atras')}Atrás</button><button class="b verde" data-a="enviar">${ic('enviar')}Enviar ticket</button></div></div>`;
   }
-  const vEnviado = () => { const t = S.d.tickets.find(x => x.id === S.tid); return t ? `<div class="vacio exito">${pino(1)}<h1>¡Listo! Ya lo recibimos</h1><p>Tu ticket es el <b>${num(t)}</b>. El pinito se irá llenando cuando avancemos.</p><div class="herr"><a class="b fuerte" href="#ticket/${t.id}">Ver mi ticket</a><a class="b claro" href="#${staff() ? 'bandeja' : 'inicio'}">Volver al inicio</a></div></div>` : vMis(); };
-  const vAyuda = () => `<div class="angosto"><h1>Prueba esto primero</h1><p>Muchos problemas se arreglan en un minuto.</p>${Object.entries(CATEGORIAS).filter(([k]) => k !== 'otro').map(([k, c]) => `<details class="consejo"><summary>${ic(c.icono)}${c.nombre}</summary><ul>${c.consejos.map(x => `<li>${x}</li>`).join('')}</ul><button class="b claro" data-a="reportarDe" data-v="${k}">Sigue fallando, reportar</button></details>`).join('')}</div>`;
+  const vEnviado = () => { const t = S.d.tickets.find(x => x.id === S.tid); return t ? `<div class="vacio exito">${rito(1)}<h1>¡Listo! Ya lo recibimos</h1><p>Tu ticket es el <b>${num(t)}</b>. El pinito se irá llenando cuando avancemos.</p><div class="herr"><a class="b fuerte" href="#ticket/${t.id}">Ver mi ticket</a><a class="b claro" href="#${staff() ? 'bandeja' : 'inicio'}">Volver al inicio</a></div></div>` : vMis(); };
+  const vAyuda = () => `<div class="angosto"><div class="habla">${rito(0)}<div><h1>Prueba esto primero</h1><p>Muchos problemas se arreglan en un minuto.</p></div></div>${Object.entries(CATEGORIAS).filter(([k]) => k !== 'otro').map(([k, c]) => `<details class="consejo"><summary>${ic(c.icono)}${c.nombre}</summary><ul>${c.consejos.map(x => `<li>${x}</li>`).join('')}</ul>${permitida('nuevo') ? `<button class="b claro" data-a="reportarDe" data-v="${k}">Sigue fallando, reportar</button>` : ''}</details>`).join('')}</div>`;
 
   /* ---------- Ticket ---------- */
   function vTicket() {
@@ -136,21 +140,33 @@
       <section class="tarjeta estado">${pino(e.etapa)}<div>${sello(t)}<h1>${esc(t.titulo)}</h1><p>${staff() && !mio ? `${CATEGORIAS[t.categoria]?.nombre || 'Otro'} · ${num(t)}` : e.explica}</p></div></section>${confirmar}
       <section class="tarjeta"><h2>Lo que pasó</h2>${t.descripcion ? `<p class="desc">${esc(t.descripcion)}</p>` : '<p class="nota">No escribió más detalles.</p>'}<div class="media">${media(null)}</div></section>
       <section class="tarjeta"><h2>Conversación</h2><div class="chat">${msjs}</div>${t.estado === 'cerrado' ? '<p class="nota">Este ticket está cerrado. Si pasa otra vez, crea uno nuevo.</p>' : `
-        <form data-f="mensaje"><label class="et" for="resp">Escribe un mensaje</label><textarea id="resp" data-c="resp" rows="3" maxlength="3000">${esc(R.texto)}</textarea>${herramientas()}
+        <form data-f="mensaje">${staff() ? `<p class="et">Respuestas rápidas</p><div class="frases">${RESPUESTAS.map(x => `<button type="button" data-a="respuesta" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}<label class="et" for="resp">Escribe un mensaje</label><textarea id="resp" data-c="resp" rows="3" maxlength="3000">${esc(R.texto)}</textarea>${herramientas()}
         ${staff() ? `<label class="check"><input type="checkbox" data-c="nota" ${R.nota ? 'checked' : ''}>Nota solo para soporte (el trabajador no la ve)</label>` : ''}<button class="b fuerte">${ic('enviar')}Enviar mensaje</button></form>`}</section></div>
       <aside>${gestion}<section class="tarjeta datos"><h2>Datos</h2><dl><dt>Ticket</dt><dd>${num(t)}</dd><dt>Persona</dt><dd>${esc(a?.nombre || 'Persona')}</dd><dt>Área</dt><dd>${esc(nom('areas', t.area_id))}</dd><dt>Oficina</dt><dd>${esc(nom('sedes', t.sede_id))}</dd><dt>Lugar</dt><dd>${esc(t.lugar || 'Sin dato')}</dd><dt>Enviado</dt><dd>${fecha(t.created_at)}</dd><dt>Lo atiende</dt><dd>${t.asignado_id ? esc(per(t.asignado_id)?.nombre || 'Soporte') : 'Nadie todavía'}</dd>${t.calificacion ? `<dt>Calificación</dt><dd>${t.calificacion} de 5</dd>` : ''}</dl></section></aside></div>`;
   }
 
   /* ---------- Soporte ---------- */
-  const FILTROS = { porAtender: ['Por atender', t => t.estado === 'nuevo'], mios: ['A mi cargo', t => t.asignado_id === S.yo.id && abierto(t)], proceso: ['En atención', t => t.estado === 'proceso'], tarde: ['Atrasados', tarde], fin: ['Terminados', t => !abierto(t)], envie: ['Los que yo envié', t => t.autor_id === S.yo.id], todos: ['Todos', () => true] };
+  const FILTROS = { activos: ['Todos los activos', t => t.estado !== 'cerrado'], mios: ['A mi cargo', t => t.asignado_id === S.yo.id && abierto(t)], urgentes: ['Urgentes', t => t.urgencia === 'alta' && abierto(t)], tarde: ['Atrasados', tarde], fin: ['Terminados', t => t.estado === 'cerrado'] };
+  const COLUMNAS = [['nuevo', 'Por atender', 'No hay tickets esperando.'], ['proceso', 'En atención', 'Nadie está atendiendo ahora.'], ['solucionado', 'Falta que confirmen', 'Nada por confirmar.']];
+  function carta(t) {
+    const a = per(t.autor_id), ini = Date.parse(t.created_at), fin = Date.parse(t.vence_at), usado = Math.min(100, Math.max(4, (Date.now() - ini) / (fin - ini) * 100)), quien = t.asignado_id && per(t.asignado_id);
+    const boton = t.estado === 'nuevo' || (t.estado === 'proceso' && !t.asignado_id) ? `<button class="b verde" data-a="rapido" data-v="${t.id}" data-e="proceso">Yo lo atiendo</button>` : t.estado === 'proceso' && t.asignado_id === S.yo.id ? `<button class="b fuerte" data-a="rapido" data-v="${t.id}" data-e="solucionado">${ic('visto')}Ya lo solucioné</button>` : '';
+    return `<article class="tk"><a href="#ticket/${t.id}"><span class="tkTop"><span class="ficha">${ic(CATEGORIAS[t.categoria]?.icono || 'puntos')}</span><span><strong>${esc(t.titulo)}</strong><small>${num(t)} · hace ${dura(Date.now() - ini)}</small></span>${nuevo(t) ? '<em class="punto">Nuevo</em>' : ''}</span>
+      <span class="tkDatos"><span>${ic('persona')}${esc(a?.nombre || 'Persona')}</span><span>${ic('lugar')}${esc([t.lugar, nom('sedes', t.sede_id)].filter(Boolean).join(', '))}</span></span></a>
+      ${abierto(t) ? `<div class="tiempo ${tarde(t) ? 'pasado' : ''}"><span>${urg(t)}<small>${tarde(t) ? 'Pasó el tiempo límite' : 'Quedan ' + dura(fin - Date.now())}</small></span><i><b style="width:${usado}%"></b></i></div>` : ''}
+      ${quien && t.asignado_id !== S.yo.id ? `<p class="nota">Lo atiende ${esc(quien.nombre)}</p>` : ''}${boton}</article>`;
+  }
   const listaBandeja = () => {
     const q = S.q.trim().toLowerCase(), peso = { alta: 0, media: 1, baja: 2 };
     const l = S.d.tickets.filter(FILTROS[S.filtro][1]).filter(t => (!S.fArea || t.area_id === S.fArea) && (!S.fSede || t.sede_id === S.fSede) && (!q || [num(t), t.numero, t.titulo, t.descripcion, per(t.autor_id)?.nombre, t.lugar].join(' ').toLowerCase().includes(q)));
-    if (['porAtender', 'mios', 'proceso', 'tarde'].includes(S.filtro)) l.sort((a, b) => tarde(b) - tarde(a) || peso[a.urgencia] - peso[b.urgencia] || a.vence_at.localeCompare(b.vence_at));
-    return l.length ? l.map(fila).join('') : vacio('Nada por aquí', q || S.fArea || S.fSede ? 'Prueba con otra búsqueda o quita los filtros.' : 'No hay tickets en este grupo.');
+    if (S.filtro === 'fin') return l.length ? `<div class="lista">${l.map(fila).join('')}</div>` : vacio('Nada por aquí', 'Aquí verás los tickets que ya se cerraron.');
+    if (!l.length) return q || S.fArea || S.fSede ? vacio('No encontramos tickets', 'Prueba con otra búsqueda o quita los filtros.') : vacio('¡Todo al día!', 'No hay tickets en este grupo.');
+    l.sort((a, b) => tarde(b) - tarde(a) || peso[a.urgencia] - peso[b.urgencia] || a.vence_at.localeCompare(b.vence_at));
+    return `<div class="tablero">${COLUMNAS.filter(([e]) => e !== 'solucionado' || S.filtro === 'activos').map(([e, n, v]) => { const c = l.filter(t => t.estado === e); return `<section class="col ${e}"><h2>${n}<b>${c.length}</b></h2>${c.map(carta).join('') || `<p class="nota">${v}</p>`}</section>`; }).join('')}</div>`;
   };
-  const vBandeja = () => `<h1>Tickets</h1><div class="tabs">${Object.entries(FILTROS).map(([k, [n, f]]) => `<button data-a="filtro" data-v="${k}" aria-pressed="${S.filtro === k}">${n}<b>${S.d.tickets.filter(f).length}</b></button>`).join('')}</div>
-    <div class="filtros"><input type="search" data-c="q" value="${esc(S.q)}" placeholder="Buscar por número, nombre o problema" aria-label="Buscar"><select data-c="fArea" aria-label="Área"><option value="">Todas las áreas</option>${S.d.areas.map(a => `<option value="${a.id}" ${a.id === S.fArea ? 'selected' : ''}>${esc(a.nombre)}</option>`).join('')}</select><select data-c="fSede" aria-label="Oficina"><option value="">Todas las oficinas</option>${S.d.sedes.map(a => `<option value="${a.id}" ${a.id === S.fSede ? 'selected' : ''}>${esc(a.nombre)}</option>`).join('')}</select></div><div class="lista" id="lista">${listaBandeja()}</div>`;
+  const vBandeja = () => { const n = S.d.tickets.filter(t => t.estado === 'nuevo').length; return `<div class="titulo"><div><h1>${saludo()}, ${esc(S.yo.nombre.split(' ')[0])}</h1><p>${n ? `Hay <b>${n} ${n === 1 ? 'ticket' : 'tickets'}</b> por atender.` : 'No hay tickets esperando. ¡Buen trabajo!'}</p></div>${'Notification' in window && Notification.permission === 'default' ? `<button class="b claro" data-a="avisos">${ic('campana')}Avisarme de tickets nuevos</button>` : ''}</div>
+    <div class="conteos">${Object.entries(FILTROS).map(([k, [t, f]]) => { const c = S.d.tickets.filter(f).length; return `<button data-a="filtro" data-v="${k}" aria-pressed="${S.filtro === k}" class="${k === 'tarde' && c ? 'alerta' : ''}"><b>${c}</b><span>${t}</span></button>`; }).join('')}</div>
+    <div class="filtros"><input type="search" data-c="q" value="${esc(S.q)}" placeholder="Buscar por número, nombre o problema" aria-label="Buscar"><select data-c="fArea" aria-label="Área"><option value="">Todas las áreas</option>${S.d.areas.map(a => `<option value="${a.id}" ${a.id === S.fArea ? 'selected' : ''}>${esc(a.nombre)}</option>`).join('')}</select><select data-c="fSede" aria-label="Oficina"><option value="">Todas las oficinas</option>${S.d.sedes.map(a => `<option value="${a.id}" ${a.id === S.fSede ? 'selected' : ''}>${esc(a.nombre)}</option>`).join('')}</select></div><div id="lista">${listaBandeja()}</div>`; };
 
   const enRango = () => S.d.tickets.filter(t => !S.rango || Date.parse(t.created_at) > Date.now() - S.rango * 864e5);
   const prom = l => l.reduce((a, b) => a + b, 0) / l.length;
@@ -187,10 +203,10 @@
 
   /* ---------- Pintar ---------- */
   const VISTAS = { inicio: vInicio, mis: vMis, nuevo: vNuevo, enviado: vEnviado, ayuda: vAyuda, ticket: vTicket, perfil: vPerfil, bandeja: vBandeja, reportes: vReportes, ajustes: vAjustes };
-  const permitida = v => v === 'ajustes' ? admin() : ['bandeja', 'reportes'].includes(v) ? staff() : !!VISTAS[v];
+  const permitida = v => ['ajustes', 'reportes'].includes(v) ? admin() : v === 'nuevo' ? !staff() || admin() : v === 'bandeja' ? staff() : !!VISTAS[v];
   function pintar() {
     if (S.acceso === 'nuevaClave' || !S.yo) return void ($('#app').innerHTML = vAcceso());
-    if (!S.yo.activo) return void ($('#app').innerHTML = `<main class="vacio exito">${pino(1)}<h1>Tu cuenta está esperando permiso</h1><p>Avisa al administrador para que te dé acceso. Después toca «Revisar».</p><div class="herr"><button class="b fuerte" data-a="revisar">Revisar</button><button class="b claro" data-a="salir">Salir</button></div></main>`);
+    if (!S.yo.activo) return void ($('#app').innerHTML = `<main class="vacio exito">${rito(0)}<h1>Tu cuenta está esperando permiso</h1><p>Avisa al administrador para que te dé acceso. Después toca «Revisar».</p><div class="herr"><button class="b fuerte" data-a="revisar">Revisar</button><button class="b claro" data-a="salir">Salir</button></div></main>`);
     $('#app').innerHTML = marco(VISTAS[S.vista]()); pintarAdjuntos();
     if (S.vista === 'ticket') ponerMedios();
   }
@@ -209,7 +225,21 @@
     const antes = detalle?.tid === tid ? detalle.adjuntos : [];
     x.adjuntos.forEach(a => a.url = antes.find(b => b.id === a.id)?.url); detalle = { tid, ...x }; marcar(t);
   }
-  async function cargar() { S.yo = await D.sesion(); if (S.yo?.activo) S.d = await D.cargar(); }
+  // Avisa cuando llega un ticket nuevo (soporte) o cuando el tuyo avanza (trabajador).
+  let previo = null;
+  function novedades() {
+    const antes = previo; previo = new Map(S.d.tickets.map(t => [t.id, t.estado])); if (!antes || ocupado) return;
+    for (const t of S.d.tickets) {
+      const e = antes.get(t.id); let m = '';
+      if (staff() && !e && t.autor_id !== S.yo.id) m = `Ticket nuevo: ${t.titulo}`;
+      if (!staff() && e && e !== t.estado && t.estado !== 'cerrado') m = `${t.titulo}: ${ESTADOS[t.estado].nombre}`;
+      if (!m) continue;
+      aviso(m); sonar();
+      try { if (document.hidden && Notification.permission === 'granted') { const n = new Notification('COOPACT Ticket', { body: m, icon: 'assets/icono.png', tag: t.id }); n.onclick = () => { focus(); location.hash = 'ticket/' + t.id; }; } } catch { /* algunos celulares no lo permiten */ }
+    }
+  }
+  function sonar() { try { const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.setValueAtTime(660, 0); o.frequency.setValueAtTime(880, .12); g.gain.value = .08; o.start(); o.stop(.28); o.onended = () => c.close(); } catch { /* sin sonido */ } }
+  async function cargar() { S.yo = await D.sesion(); if (S.yo?.activo) { S.d = await D.cargar(); novedades(); } }
   async function recargar() { await cargar(); if (S.yo?.activo && S.vista === 'ticket') await traerDetalle(); pintar(); }
   let pendiente = false;
   async function cambioExterno() {
@@ -236,7 +266,7 @@
     try { await fn(); if (bien) aviso(bien); return true; } catch (e) { aviso(e.message || 'Algo salió mal. Prueba otra vez.', 1); }
     finally { ocupado = false; if (boton?.isConnected) boton.disabled = false; }
   }
-  async function alEntrar() { await cargar(); if (!S.yo) throw new Error('No encontramos tu perfil. Avisa al administrador.'); B = borradorNuevo(); S.filtro = 'porAtender'; await ruta(); }
+  async function alEntrar() { await cargar(); if (!S.yo) throw new Error('No encontramos tu perfil. Avisa al administrador.'); B = borradorNuevo(); S.filtro = 'activos'; await ruta(); }
   const cambiarT = (c, m, b) => hacer(async () => { await D.actualizarTicket(S.tid, c); await recargar(); }, m, b);
 
   /* ---------- Botones ---------- */
@@ -244,7 +274,7 @@
     acceso: v => { S.acceso = v; pintar(); }, demo: (v, b) => hacer(async () => { await D.entrar({ email: v }); await alEntrar(); }, '', b),
     olvide: (v, b) => { const c = $('[name=email]'); if (!c.reportValidity()) return; hacer(() => D.olvide(c.value.trim()), 'Si ese correo tiene cuenta, te llegará un mensaje para cambiar la clave.', b); },
     revisar: (v, b) => hacer(async () => { await cargar(); await ruta(); }, '', b),
-    salir: () => hacer(async () => { Voz.parar(true); await D.salir(); S.yo = S.d = detalle = null; S.acceso = 'entrar'; B = borradorNuevo(); history.replaceState(null, '', location.pathname); S.cat = await D.catalogos(); pintar(); }),
+    salir: () => hacer(async () => { Voz.parar(true); await D.salir(); S.yo = S.d = detalle = previo = null; S.acceso = 'entrar'; B = borradorNuevo(); history.replaceState(null, '', location.pathname); S.cat = await D.catalogos(); pintar(); }),
     categoria: v => { if (B.categoria !== v) B.frase = ''; B.categoria = v; B.paso = 2; pintar(); scrollTo(0, 0); }, reportarDe: v => { A.categoria(v); location.hash = 'nuevo'; },
     frase: (v, b) => { B.frase = B.frase === v ? '' : v; $$('.frases button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === B.frase)); },
     paso: v => { if (grabando) return aviso('Primero termina de grabar.', 1); B.paso = +v; pintar(); scrollTo(0, 0); },
@@ -271,6 +301,9 @@
     },
     atender: (v, b) => cambiarT({ asignado_id: S.yo.id, estado: 'proceso' }, 'Ahora está a tu cargo.', b), estado: (v, b) => cambiarT({ estado: v }, 'Ticket actualizado.', b),
     calificar: (v, b) => hacer(async () => { await D.confirmar(S.tid, +v); await recargar(); }, '¡Gracias por avisar!', b), noFunciona: (v, b) => hacer(async () => { await D.reabrir(S.tid); await recargar(); }, 'Lo volvemos a revisar. Cuéntanos abajo qué sigue pasando.', b),
+    rapido: (v, b) => hacer(async () => { await D.actualizarTicket(v, b.dataset.e === 'proceso' ? { asignado_id: S.yo.id, estado: 'proceso' } : { estado: 'solucionado' }); await recargar(); }, b.dataset.e === 'proceso' ? 'Ahora está a tu cargo.' : 'Le avisamos al trabajador para que lo confirme.', b),
+    respuesta: v => { R.texto = (R.texto.trim() + ' ' + v).trim().slice(0, 3000); const c = $('#resp'); c.value = R.texto; c.focus(); },
+    avisos: async () => { const p = await Notification.requestPermission(); aviso(p === 'granted' ? 'Listo. Te avisaremos mientras esta página esté abierta.' : 'El navegador no dio permiso para avisar.', p !== 'granted'); pintar(); },
     filtro: v => { S.filtro = v; pintar(); }, rango: v => { S.rango = +v; pintar(); }, tab: v => { S.tab = v; pintar(); }, csv, imprimir: () => print(),
     activar: (v, b) => hacer(async () => { await D.guardarPerfil(v, { activo: !per(v).activo }); await recargar(); }, 'Permiso actualizado.', b),
     reiniciar: () => { if (confirm('¿Borrar todo lo de este navegador y volver a los ejemplos?')) hacer(async () => { await D.reiniciar(); location.hash = ''; location.reload(); }); }

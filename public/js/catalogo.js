@@ -35,3 +35,4 @@ window.ESTADOS = {
   cerrado: { nombre: 'Cerrado', explica: 'Todo terminado. ¡Gracias!', etapa: 3 }
 };
 window.ROLES = { usuario: 'Trabajador', tecnico: 'Soporte', admin: 'Administrador' };
+window.RESPUESTAS = ['Hola, ya lo estoy revisando.', 'Voy a tu lugar ahora.', '¿Me envías una foto, por favor?', 'Ya quedó. ¿Puedes probar?'];
