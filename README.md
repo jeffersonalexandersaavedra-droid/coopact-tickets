@@ -2,8 +2,8 @@
 
 App para reportar incidencias por texto, voz o foto y seguir su solución. HTML, CSS y JavaScript, sin instalar nada.
 
-## Verla ahora
-Abre `public/index.html` con Chrome o Edge. Funciona en **modo prueba**: los datos son de ejemplo y se guardan solo en ese navegador. Abre dos pestañas para entrar como trabajador en una y como soporte en la otra.
+## Modo real y modo prueba
+La app está conectada a Supabase en `public/js/config.js`. Para verla en **modo prueba**, con datos de ejemplo guardados solo en tu navegador, deja vacíos `SUPABASE_URL` y `SUPABASE_KEY` en tu copia, sin subir ese cambio.
 
 ## Carpetas
 - `public/`: la página (esto es lo único que se publica)

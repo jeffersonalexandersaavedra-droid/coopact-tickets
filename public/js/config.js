@@ -4,6 +4,6 @@
 // (Project Settings > API Keys). Usa la clave "publishable" o "anon".
 // NUNCA pongas aquí la clave "secret" ni "service_role".
 window.CONFIG = {
-  SUPABASE_URL: '',
-  SUPABASE_KEY: ''
+  SUPABASE_URL: 'https://yyldnrxmynyczgrzhdpr.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_Rx63Ek6xSV0VQnMzGr5YDA_pBlWaRH4'
 };
