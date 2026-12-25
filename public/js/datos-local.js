@@ -138,6 +138,11 @@
       if (p.rol !== 'admin' || pid === p.id) { delete c.rol; delete c.activo; }
       Object.assign(d.perfiles.find(x => x.id === pid), c);
     }),
+    registrarSoporte: ({ nombre, email, area_id, sede_id, lugar }) => cambiar(d => {
+      if (quien(d).rol !== 'admin') throw new Error('No tienes permiso.');
+      if (d.perfiles.some(x => x.email.toLowerCase() === email.toLowerCase())) throw new Error('Ese correo ya tiene una cuenta. Búscalo en la lista y cambia su permiso.');
+      d.perfiles.push({ id: id(), nombre, email, area_id, sede_id, lugar, rol: 'tecnico', activo: true, created_at: iso(Date.now()) });
+    }),
     guardarCatalogo: (tabla, f) => cambiar(d => {
       if (quien(d).rol !== 'admin') throw new Error('No tienes permiso.');
       const v = d[tabla].find(x => x.id === f.id); if (v) Object.assign(v, f); else d[tabla].push({ id: id(), activo: true, nombre: f.nombre });

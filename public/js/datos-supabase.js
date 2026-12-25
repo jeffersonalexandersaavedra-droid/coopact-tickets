@@ -64,6 +64,12 @@
     confirmar: (tid, n, c) => ok(sb.rpc('confirmar_ticket', { p_id: tid, p_calificacion: n, p_comentario: c || null })),
     reabrir: tid => ok(sb.rpc('reabrir_ticket', { p_id: tid })),
     guardarPerfil: (pid, c) => ok(sb.from('perfiles').update(c).eq('id', pid)),
+    async registrarSoporte(datos) {
+      const { error } = await sb.functions.invoke('crear-soporte', { body: datos });
+      if (!error) return;
+      let m; try { m = (await error.context.json()).error; } catch { /* sin detalle */ }
+      throw new Error(m || 'No se pudo registrar. Revisa tu internet y prueba otra vez.');
+    },
     guardarCatalogo: (tabla, f) => f.id ? ok(sb.from(tabla).update({ nombre: f.nombre, activo: f.activo }).eq('id', f.id)) : ok(sb.from(tabla).insert({ nombre: f.nombre })),
     guardarAjustes: a => ok(sb.from('ajustes').update(a).eq('id', 1))
   };

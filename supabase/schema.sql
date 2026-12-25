@@ -51,8 +51,13 @@ $$ select desde + make_interval(hours => case u when 'alta' then horas_alta when
 -- Al registrarse se crea el perfil, SIN acceso hasta que un administrador lo apruebe.
 create function public.crear_perfil() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
+  -- Las cuentas creadas en el panel de Supabase no traen estos datos: se usan valores iniciales.
   insert into public.perfiles (id, nombre, email, area_id, sede_id, lugar)
-  values (new.id, left(trim(new.raw_user_meta_data->>'nombre'), 80), new.email, (new.raw_user_meta_data->>'area_id')::uuid, (new.raw_user_meta_data->>'sede_id')::uuid, left(coalesce(new.raw_user_meta_data->>'lugar',''), 80));
+  values (new.id,
+    left(coalesce(nullif(trim(new.raw_user_meta_data->>'nombre'), ''), split_part(new.email, '@', 1)), 80), new.email,
+    coalesce(nullif(new.raw_user_meta_data->>'area_id', '')::uuid, (select id from public.areas where activo order by nombre = 'Sistemas' desc, nombre limit 1)),
+    coalesce(nullif(new.raw_user_meta_data->>'sede_id', '')::uuid, (select id from public.sedes where activo order by nombre limit 1)),
+    left(coalesce(new.raw_user_meta_data->>'lugar', ''), 80));
   return new;
 end $$;
 create trigger al_registrarse after insert on auth.users for each row execute function public.crear_perfil();
