@@ -5,7 +5,7 @@
   const traducir = e => {
     const m = e?.message || String(e);
     const t = [['Invalid login credentials', 'El correo o la clave no son correctos.'], ['Email not confirmed', 'Primero abre el correo que te enviamos y confirma tu cuenta.'], ['already registered', 'Ese correo ya tiene una cuenta. Prueba con Entrar.'],
-      ['Password should be', 'La clave es muy corta o muy fácil. Usa al menos 8 letras y números.'], ['rate limit', 'Muchos intentos. Espera unos minutos.'], ['Failed to fetch', 'No hay internet. Revisa tu conexión y prueba otra vez.'], ['row-level security', 'No tienes permiso para hacer eso.'], ['permission denied', 'No tienes permiso para hacer eso.']].find(([a]) => m.includes(a));
+      ['Password should be', 'La clave necesita 8 caracteres o más, con letras, números y un signo como @ . # -'], ['rate limit', 'Muchos intentos. Espera unos minutos.'], ['Failed to fetch', 'No hay internet. Revisa tu conexión y prueba otra vez.'], ['row-level security', 'No tienes permiso para hacer eso.'], ['permission denied', 'No tienes permiso para hacer eso.']].find(([a]) => m.includes(a));
     return new Error(t ? t[1] : m);
   };
   const ok = async p => { const { data, error } = await p; if (error) throw traducir(error); return data; };

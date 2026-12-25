@@ -36,3 +36,5 @@ window.ESTADOS = {
 };
 window.ROLES = { usuario: 'Trabajador', tecnico: 'Soporte', admin: 'Administrador' };
 window.RESPUESTAS = ['Hola, ya lo estoy revisando.', 'Voy a tu lugar ahora.', '¿Me envías una foto, por favor?', 'Ya quedó. ¿Puedes probar?'];
+// Reglas para las claves nuevas. La función crear-soporte repite estas mismas reglas.
+window.REGLAS_CLAVE = [['8 caracteres o más', /^.{8,}$/s], ['Una letra', /\p{L}/u], ['Un número', /\d/], ['Un signo, como @ . # -', /[^\p{L}\p{N}\s]/u]];

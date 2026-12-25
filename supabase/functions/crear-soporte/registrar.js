@@ -12,7 +12,7 @@ export async function registrar(sb, token, datos) {
   const uuid = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
   if (!nombre || nombre.length > 80 || !lugar || lugar.length > 80 || !uuid.test(area_id) || !uuid.test(sede_id)) return no(400, 'Completa todos los datos.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return no(400, 'El correo no está bien escrito.');
-  if (clave.length < 8) return no(400, 'La clave debe tener al menos 8 letras y números.');
+  if (clave.length < 8 || !/\p{L}/u.test(clave) || !/\d/.test(clave) || !/[^\p{L}\p{N}\s]/u.test(clave)) return no(400, 'La clave necesita 8 caracteres o más, con letras, números y un signo como @ . # -');
 
   const { data: nuevo, error } = await sb.auth.admin.createUser({ email, password: clave, email_confirm: true, user_metadata: { nombre, area_id, sede_id, lugar } });
   if (error) {

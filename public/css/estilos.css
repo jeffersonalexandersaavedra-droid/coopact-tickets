@@ -107,3 +107,4 @@ textarea+.herr{margin-top:.7rem}.adjs{display:flex;flex-wrap:wrap;gap:.7rem;marg
 @media(max-width:560px){.heroe{align-items:center}.heroe .rito{width:104px}.habla{gap:.9rem}.habla .rito{width:104px}.atajos{grid-template-columns:repeat(4,1fr);gap:.5rem}.atajos button{min-height:92px;padding:.5rem .2rem;font-size:.8rem}}
 .urg.media{display:inline-block}.marca .rito{width:clamp(104px,15vw,170px)}
 .dosCampos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin-bottom:1rem}
+.reglas{display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin-top:.5rem;color:var(--gris);font-size:.9rem;font-weight:400}.reglas span{display:flex;align-items:center;gap:.3rem}.reglas .ic{width:1.1em;height:1.1em;opacity:.3}.reglas .si{color:var(--verdeT);font-weight:700}.reglas .si .ic{opacity:1;stroke-width:3}
